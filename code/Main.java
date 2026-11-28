@@ -14,6 +14,7 @@ public class Main {
         addTask(tasks,scanner);
         displayTasks(tasks);
         removeTask(tasks, scanner);
+        completeTask(tasks,scanner);
 
     }
 
@@ -42,7 +43,7 @@ public class Main {
                 for (int x = 0; x < tasks.size(); x++) {
                     System.out.print((x + 1) + ". " + tasks.get(x).getDescription());
                     if(tasks.get(x).isCompleted()){
-                        System.out.println(" [ ]");
+                        System.out.println(" [X]");
                     }
                     else{
                         System.out.println(" [ ]");
@@ -67,6 +68,7 @@ public class Main {
                         continue;
                     } else {
                         num = scanner.nextInt();
+                        scanner.nextLine();
                     }
 
                     if (num > tasks.size() || num <= 0) {
@@ -89,10 +91,42 @@ public class Main {
         }
 
         //Currently conceptual, but the idea is to mark tasks as complete without removing them from the list
-        public static void completeTask() {
+        public static void completeTask(ArrayList<Task> tasks, Scanner scanner) {
+            if (!(tasks.isEmpty())) {
+                displayTasks(tasks);
+
+                System.out.println("Select a task to complete");
+                int num = 0;
+                while (true) {
+                    if (!scanner.hasNextInt()) {
+                        System.out.println("Error, Please enter a number.");
+                        scanner.next();
+                        continue;
+                    } else {
+                        num = scanner.nextInt();
+                        scanner.nextLine();
+                    }
+
+                    if (num > tasks.size() || num <= 0) {
+                        System.out.println("Invalid task number.");
+                        continue;
+                    } else {
+                        break;
+                    }
+
+
+                }
+                tasks.get(num - 1).setCompleted(true);
+                displayTasks(tasks);
+            }
+            else{
+                System.out.println("No tasks currently available.");
+            }
 
         }
 
     }
+
+
 
 

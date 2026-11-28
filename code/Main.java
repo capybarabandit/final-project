@@ -10,7 +10,7 @@ public class Main {
     //Main method, initializes variables and runs methods
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        ArrayList<String> tasks = new ArrayList<>();
+        ArrayList<Task> tasks = new ArrayList<>();
         addTask(tasks,scanner);
         displayTasks(tasks);
         removeTask(tasks, scanner);
@@ -19,7 +19,7 @@ public class Main {
 
 
         //Prompts the user to add any number of tasks to the list, User enters "Done" when list is finished
-        public static void addTask(ArrayList<String> tasks,Scanner scanner){
+        public static void addTask(ArrayList<Task> tasks,Scanner scanner){
             String input;
             while (true) {
                 System.out.println("Enter a new task: ");
@@ -29,18 +29,24 @@ public class Main {
                 } else if (input.equalsIgnoreCase("Done")) {
                     break;
                 } else {
-                    tasks.add(input);
+                    Task newtask = new Task(input);
+                    tasks.add(newtask);
                 }
             }
         }
 
         //Displays current to-do list
-        public static void displayTasks(ArrayList<String> tasks){
+        public static void displayTasks(ArrayList<Task> tasks){
             if (!(tasks.isEmpty())) {
                 System.out.println("Your Tasks: ");
                 for (int x = 0; x < tasks.size(); x++) {
-                    System.out.println((x + 1) + ". " + tasks.get(x));
-
+                    System.out.print((x + 1) + ". " + tasks.get(x).getDescription());
+                    if(tasks.get(x).isCompleted()){
+                        System.out.println(" [ ]");
+                    }
+                    else{
+                        System.out.println(" [ ]");
+                    }
                 }
             }
             else{
@@ -50,7 +56,7 @@ public class Main {
     }
 
         //Prompts the user to remove a task line, removes that task, and displays the edited list
-        public static void removeTask(ArrayList<String> tasks, Scanner scanner){
+        public static void removeTask(ArrayList<Task> tasks, Scanner scanner){
             if (!(tasks.isEmpty())) {
                 System.out.println("Enter the number of tasks you want to remove:");
                 int num = 0;

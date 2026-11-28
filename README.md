@@ -1,2 +1,4 @@
-# final-project
-This project has me creating a system to allow for easy adding, removing, and checking off of a to-do list in the form of a simple plain .txt file. I plan to complete this task using java to create a user interface where entries to this list can be easily added and removed via the formatting of having a number be attached to every entry.
+# To-Do List Project
+
+The Problem: I can sometimes struggle with procrastination and actually getting my work done, so I find it helpful to write out a list of everything that I need to do in a given day. However, It can be difficult to categorize everything at once and writing everything down can also be a hassle. This project aims to solve this issue by allowing me to use a program to easily add items to a list saved on my device, as well as check off any items that I actually finish.
+

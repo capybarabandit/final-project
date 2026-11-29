@@ -12,6 +12,7 @@ public class TaskManagerGUI {
     private JTextArea taskDisplay;
     private JTextField taskInput;
     private JTextField completeInput;
+    private JTextField removeInput;
 
     public TaskManagerGUI(ArrayList<Task> tasks) {
         this.tasks = tasks;
@@ -67,16 +68,31 @@ public class TaskManagerGUI {
 
         //Sets up the Complete Textfield and button
         JPanel completePanel = new JPanel();
-        completeInput = new JTextField(25);
+        completeInput = new JTextField(10);
         JButton completeButton = new JButton("Complete");
         completePanel.add(completeInput);
         completePanel.add(completeButton);
         completeButton.addActionListener(e -> {
             completeTask();
         });
+
+
+        //Sets up the Remove Textfield and button
+
+        removeInput = new JTextField(10);
+        JButton removeButton = new JButton("Remove");
+        completePanel.add(removeInput);
+        completePanel.add(removeButton);
+        removeButton.addActionListener(e -> {
+            removeTask();
+        });
         frame.add(completePanel, BorderLayout.SOUTH);
 
-        //Make the window visible (always do this last)
+
+
+
+
+        //Make the window visible
         displayTasks();
         frame.setVisible(true);
     }
@@ -100,6 +116,36 @@ public class TaskManagerGUI {
         } else {
             taskDisplay.setText("No tasks currently available.");
         }
+
+    }
+
+    //Prompts the user to remove a task line, removes that task, and displays the edited list
+    public void removeTask(){
+
+        if (!(tasks.isEmpty())) {
+            String input = removeInput.getText();
+            int inputnum;
+            try{
+                inputnum = Integer.parseInt(input);
+            }catch (NumberFormatException e){
+                JOptionPane.showMessageDialog(null, "Please enter a valid number.");
+                return;
+            }
+            if(inputnum > 0 && inputnum <= tasks.size()){
+                tasks.remove(inputnum - 1);
+                displayTasks();
+                removeInput.setText("");
+            } else {
+                JOptionPane.showMessageDialog(null, "Enter a number in range.");
+                return;
+            }
+
+
+        } else {
+            JOptionPane.showMessageDialog(null, "No tasks currently available.");
+        }
+
+
 
     }
 
@@ -132,3 +178,4 @@ public class TaskManagerGUI {
 
     }
 }
+

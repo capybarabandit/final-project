@@ -18,12 +18,12 @@ Repo-Cloning:
   7. The window should run, a .txt file called Tasks.txt should also be created in the root folder.
 
 Completion List:
-  Created a GUI that displays a task list - [X]
-  Added the ability to add and remove items - [X]
-  Added the ability to mark items as complete - [X]
-  Added automatic saving and loading to the item lists - [X]
-  Added button to reset list - [ ]
-  Added option to add sub-tasks - [ ]
+
+- [x] Added the ability to add and remove items
+- [x] Added the ability to mark items as complete
+- [x] Added automatic saving and loading to the item lists
+- [x] Added button to reset list
+- [ ] Added option to add sub-tasks
 
 Video Walkthrough: __________
   

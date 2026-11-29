@@ -11,8 +11,9 @@ public class TaskManagerGUI {
     private ArrayList<Task> tasks;
     private JTextArea taskDisplay;
     private JTextField taskInput;
+    private JTextField completeInput;
 
-    public TaskManagerGUI(ArrayList<Task> tasks){
+    public TaskManagerGUI(ArrayList<Task> tasks) {
         this.tasks = tasks;
         //Create the frame with a window title
         JFrame frame = new JFrame("My To-Do List");
@@ -38,7 +39,6 @@ public class TaskManagerGUI {
         taskpanel.setLayout(new BorderLayout());
 
 
-
         //Create the TextField and Button
         taskInput = new JTextField(25);
         JButton addButton = new JButton("Add");
@@ -58,42 +58,77 @@ public class TaskManagerGUI {
         addButton.addActionListener(e -> {
 
             String input = taskInput.getText();
-            if(!input.isBlank()) {
+            if (!input.isBlank()) {
                 tasks.add(new Task(input));
             }
             displayTasks();
             taskInput.setText("");
         });
 
+        //Sets up the Complete Textfield and button
+        JPanel completePanel = new JPanel();
+        completeInput = new JTextField(25);
+        JButton completeButton = new JButton("Complete");
+        completePanel.add(completeInput);
+        completePanel.add(completeButton);
+        completeButton.addActionListener(e -> {
+            completeTask();
+        });
+        frame.add(completePanel, BorderLayout.SOUTH);
+
         //Make the window visible (always do this last)
+        displayTasks();
         frame.setVisible(true);
     }
 
     //Displays current to-do list
-    public void displayTasks(){
+    public void displayTasks() {
         taskDisplay.setText("");
         if (!(tasks.isEmpty())) {
 
             taskDisplay.append("Your Tasks:\n ");
             for (int x = 0; x < tasks.size(); x++) {
                 taskDisplay.append((x + 1) + ". " + tasks.get(x).getDescription());
-                if(tasks.get(x).isCompleted()){
+                if (tasks.get(x).isCompleted()) {
                     taskDisplay.append(" [X]");
                     taskDisplay.append("\n");
-                }
-                else{
+                } else {
                     taskDisplay.append(" [ ]");
                     taskDisplay.append("\n");
                 }
             }
-        }
-        else{
+        } else {
             taskDisplay.setText("No tasks currently available.");
         }
 
     }
 
+    //Displays the current task list, asks for a task to complete, when the user inputs the task, it checks it on the list
+    public void completeTask() {
+        if (!(tasks.isEmpty())) {
+
+            String input = completeInput.getText();
+            int inputnum;
+            try{
+                inputnum = Integer.parseInt(input);
+            }catch (NumberFormatException e){
+                JOptionPane.showMessageDialog(null, "Please enter a valid number.");
+                return;
+            }
+            if(inputnum > 0 && inputnum <= tasks.size()){
+                tasks.get(inputnum - 1).setCompleted(true);
+                displayTasks();
+                completeInput.setText("");
+            } else {
+                JOptionPane.showMessageDialog(null, "Enter a number in range.");
+                return;
+            }
 
 
+        } else {
+            JOptionPane.showMessageDialog(null, "No tasks currently available.");
+        }
 
+
+    }
 }

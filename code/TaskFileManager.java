@@ -21,11 +21,18 @@ public class TaskFileManager {
             String line;
 
             while ((line = reader.readLine()) != null) {
-                String[] parts = line.split("\\|", -1);
-                if(parts.length == 2 && !parts[0].isBlank()){
-                    if(parts[1].equalsIgnoreCase("true") || parts[1].equalsIgnoreCase("false")){
-                        boolean completed = Boolean.parseBoolean(parts[1]);
-                        Task newTask = new Task(parts[0]);
+                int separatorIndex = line.lastIndexOf("|");
+
+                if (separatorIndex != -1) {
+                    String description = line.substring(0, separatorIndex);
+                    String completionStatus = line.substring(separatorIndex + 1);
+
+                    if (!description.isBlank()
+                            && (completionStatus.equalsIgnoreCase("true")
+                            || completionStatus.equalsIgnoreCase("false"))) {
+
+                        boolean completed = Boolean.parseBoolean(completionStatus);
+                        Task newTask = new Task(description);
                         newTask.setCompleted(completed);
                         tasks.add(newTask);
                     }
@@ -35,7 +42,7 @@ public class TaskFileManager {
             System.out.println("Error reading file.");
         }
     }
-    
+
     //Saves tasks to tasks.txt, uses printwriter to print onto the file
     public void saveTasks(ArrayList<Task> tasks){
         try (PrintWriter writer = new PrintWriter(new FileWriter("tasks.txt"))) {

@@ -34,26 +34,7 @@ public class Main {
             }
         }
     }
-
-    //Displays current to-do list
-    public static void displayTasks(ArrayList<Task> tasks){
-        if (!(tasks.isEmpty())) {
-            System.out.println("Your Tasks: ");
-            for (int x = 0; x < tasks.size(); x++) {
-                System.out.print((x + 1) + ". " + tasks.get(x).getDescription());
-                if(tasks.get(x).isCompleted()){
-                    System.out.println(" [X]");
-                }
-                else{
-                    System.out.println(" [ ]");
-                }
-            }
-        }
-        else{
-            System.out.println("No tasks currently available.");
-        }
-
-    }
+    
 
     //Prompts the user to remove a task line, removes that task, and displays the edited list
     public static void removeTask(ArrayList<Task> tasks, Scanner scanner){
@@ -89,41 +70,12 @@ public class Main {
 
     }
 
-    //Displays the current task list, asks for a task to complete, when the user inputs the task, it checks it on the list
-    public static void completeTask(ArrayList<Task> tasks, Scanner scanner) {
-        if (!(tasks.isEmpty())) {
-            displayTasks(tasks);
 
-            System.out.println("Select a task to complete");
-            int num = 0;
-            while (true) {
-                if (!scanner.hasNextInt()) {
-                    System.out.println("Error, Please enter a number.");
-                    scanner.next();
-                    continue;
-                } else {
-                    num = scanner.nextInt();
-                    scanner.nextLine();
-                }
-
-                if (num > tasks.size() || num <= 0) {
-                    System.out.println("Invalid task number.");
-                    continue;
-                } else {
-                    break;
-                }
-
-
-            }
-            tasks.get(num - 1).setCompleted(true);
-            displayTasks(tasks);
-        }
-        else{
-            System.out.println("No tasks currently available.");
-        }
 
     }
 
-}
+
+
+
 
 

@@ -25,6 +25,6 @@ Completion List:
 - [ ] Added button to reset list
 - [ ] Added option to add sub-tasks
 
-Video Walkthrough: __________
+Video Walkthrough: (https://youtu.be/3A_cdaWmK4U)
   
 

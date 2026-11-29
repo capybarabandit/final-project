@@ -82,7 +82,7 @@ public class TaskManagerGUI {
         });
 
 
-        //Sets up the Remove Textfield and button
+        //Sets up the Remove Textfield and button (Had to adjust size to allow for both to look nice)
 
         removeInput = new JTextField(10);
         JButton removeButton = new JButton("Remove");
@@ -91,7 +91,33 @@ public class TaskManagerGUI {
         removeButton.addActionListener(e -> {
             removeTask();
         });
-        frame.add(completePanel, BorderLayout.SOUTH);
+
+        //Sets up the reset button (Pretty easy with the .clear method)
+        JPanel resetPanel = new JPanel();
+        JButton resetButton = new JButton("Reset");
+        resetPanel.add(resetButton);
+        resetButton.addActionListener(e -> {
+            int choice = JOptionPane.showConfirmDialog(
+                    null,
+                    "Are you sure you want to reset your task list?",
+                    "Confirm Reset",
+                    JOptionPane.YES_NO_OPTION
+            );
+
+            if(choice == JOptionPane.YES_OPTION){
+                tasks.clear();
+                fileManager.saveTasks(tasks);
+                displayTasks();
+            }
+        });
+
+
+
+
+        JPanel bottomPanel = new JPanel(new BorderLayout());
+        bottomPanel.add(completePanel, BorderLayout.NORTH);
+        bottomPanel.add(resetPanel, BorderLayout.SOUTH);
+        frame.add(bottomPanel, BorderLayout.SOUTH);
 
 
 

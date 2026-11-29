@@ -11,12 +11,13 @@ public class Main {
         TaskFileManager fileManager = new TaskFileManager();
         fileManager.loadTasks(tasks);
         SwingUtilities.invokeLater(() -> {
-            TaskManagerGUI gui = new TaskManagerGUI(tasks);
+            TaskManagerGUI gui = new TaskManagerGUI(tasks, fileManager);
         });
+
 
     }
 
+
+
 }
-
-
 

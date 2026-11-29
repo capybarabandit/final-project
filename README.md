@@ -22,7 +22,7 @@ Completion List:
 - [x] Added the ability to add and remove items
 - [x] Added the ability to mark items as complete
 - [x] Added automatic saving and loading to the item lists
-- [x] Added button to reset list
+- [ ] Added button to reset list
 - [ ] Added option to add sub-tasks
 
 Video Walkthrough: __________

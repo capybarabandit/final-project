@@ -9,13 +9,16 @@ import java.util.Scanner;
 public class TaskManagerGUI {
 
     private ArrayList<Task> tasks;
+    private TaskFileManager fileManager;
     private JTextArea taskDisplay;
     private JTextField taskInput;
     private JTextField completeInput;
     private JTextField removeInput;
 
-    public TaskManagerGUI(ArrayList<Task> tasks) {
+    public TaskManagerGUI(ArrayList<Task> tasks, TaskFileManager fileManager) {
+
         this.tasks = tasks;
+        this.fileManager = fileManager;
         //Create the frame with a window title
         JFrame frame = new JFrame("My To-Do List");
 
@@ -61,9 +64,11 @@ public class TaskManagerGUI {
             String input = taskInput.getText();
             if (!input.isBlank()) {
                 tasks.add(new Task(input));
+                fileManager.saveTasks(tasks);
             }
             displayTasks();
             taskInput.setText("");
+
         });
 
         //Sets up the Complete Textfield and button
@@ -133,6 +138,7 @@ public class TaskManagerGUI {
             }
             if(inputnum > 0 && inputnum <= tasks.size()){
                 tasks.remove(inputnum - 1);
+                fileManager.saveTasks(tasks);
                 displayTasks();
                 removeInput.setText("");
             } else {
@@ -163,6 +169,7 @@ public class TaskManagerGUI {
             }
             if(inputnum > 0 && inputnum <= tasks.size()){
                 tasks.get(inputnum - 1).setCompleted(true);
+                fileManager.saveTasks(tasks);
                 displayTasks();
                 completeInput.setText("");
             } else {
@@ -178,4 +185,3 @@ public class TaskManagerGUI {
 
     }
 }
-

@@ -15,13 +15,6 @@ public class Main {
             TaskManagerGUI gui = new TaskManagerGUI(tasks);
         });
 
-        /*addTask(tasks,scanner);
-        displayTasks(tasks);
-        removeTask(tasks, scanner);
-        completeTask(tasks,scanner);
-
-         */
-
     }
 
 

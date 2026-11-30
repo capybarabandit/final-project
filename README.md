@@ -23,7 +23,6 @@ Completion List:
 - [x] Added the ability to mark items as complete
 - [x] Added automatic saving and loading to the item lists
 - [x] Added button to reset list
-- [ ] Added option to add sub-tasks
 
 Video Walkthrough: (https://youtu.be/3A_cdaWmK4U)
   
